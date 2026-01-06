@@ -41,8 +41,8 @@ const CallInterface: React.FC<CallInterfaceProps> = ({ currentUser, callState, i
   const peerConnection = useRef<RTCPeerConnection | null>(null);
   const localStream = useRef<MediaStream | null>(null);
   const candidateQueue = useRef<RTCIceCandidate[]>([]);
-  const unsubscribeCallRef = useRef<() => void>();
-  const unsubscribeCandidatesRef = useRef<() => void>();
+  const unsubscribeCallRef = useRef<(() => void) | undefined>(undefined);
+  const unsubscribeCandidatesRef = useRef<(() => void) | undefined>(undefined);
 
   useEffect(() => {
     const startCall = async () => {
