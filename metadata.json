@@ -1,0 +1,8 @@
+{
+  "name": "NexChat",
+  "description": "A professional, secure, and fast messaging application.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
