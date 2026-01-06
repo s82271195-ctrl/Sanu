@@ -3,8 +3,13 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
+// Safely access import.meta.env using optional chaining to prevent crashes if it's undefined.
+// Falls back to the hardcoded key if the env var is missing or not supported.
+// Cast to any to avoid type errors when vite/client types are missing
+const apiKey = (import.meta as any).env?.VITE_FIREBASE_API_KEY || "AIzaSyAullrDhTsep52qusoBsXeINQF68WkViX0";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyAullrDhTsep52qusoBsXeINQF68WkViX0",
+  apiKey: apiKey,
   authDomain: "social-media-connecting-app.firebaseapp.com",
   databaseURL: "https://social-media-connecting-app-default-rtdb.firebaseio.com",
   projectId: "social-media-connecting-app",

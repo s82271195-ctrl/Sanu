@@ -1,14 +1,13 @@
 import { GoogleGenAI } from "@google/genai";
-import { AI_ASSISTANT_ID } from '../constants';
 
-// Initialize the client using process.env.API_KEY as per coding guidelines.
+// The API key must be obtained exclusively from the environment variable process.env.API_KEY.
+// Assume this variable is pre-configured, valid, and accessible in the execution context.
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const getGeminiReply = async (userMessage: string): Promise<string> => {
   try {
-    const model = 'gemini-3-flash-preview';
     const response = await ai.models.generateContent({
-      model: model,
+      model: 'gemini-3-flash-preview',
       contents: userMessage,
       config: {
         systemInstruction: "You are a helpful, friendly, and concise AI assistant inside a messaging app similar to WhatsApp. Keep your answers brief, conversational, and helpful. Use emojis occasionally.",
